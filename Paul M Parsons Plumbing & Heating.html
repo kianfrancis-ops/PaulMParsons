@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paul M Parsons Plumbing &amp; Heating | Cumnor, Oxford OX2 9QA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            charcoal: '#111827',
+            slate深: '#1E293B',
+            brass: '#C26D1F',
+            'brass-bright': '#D97706',
+            'brass-soft': '#F59E0B',
+            stonewarm: '#F8F7F4',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .blueprint-bg {
+      background-color: #111827;
+      background-image:
+        radial-gradient(circle at 82% 22%, rgba(194, 109, 31, 0.16), transparent 44%),
+        radial-gradient(circle at 15% 85%, rgba(217, 119, 6, 0.08), transparent 40%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+    }
+
+    .fine-grid-light {
+      background-image:
+        linear-gradient(to right, rgba(17, 24, 39, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 24, 39, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Tasteful scroll reveal with fallback */
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .js-ready .reveal:not(.is-visible) {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .editorial-card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .editorial-card:hover {
+      transform: translateY(-3px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .js-ready .reveal:not(.is-visible), .editorial-card {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-stonewarm text-charcoal font-sans antialiased overflow-x-hidden selection:bg-brass/20 selection:text-charcoal">
+
+  <!-- 1. Sticky Editorial Header -->
+  <header class="sticky top-0 z-50 bg-stonewarm/95 backdrop-blur-md border-b border-stone-300/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Emblem & Wordmark -->
+        <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-charcoal text-amber-400 border border-brass/40 flex items-center justify-center shadow-xs group-hover:bg-brass group-hover:text-white transition-colors">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 20V6a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v4"/>
+              <path d="M15 10h4a2 2 0 0 1 2 2v8"/>
+              <path d="M2 20h21"/>
+              <circle cx="9" cy="11" r="2"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block font-display text-base sm:text-lg font-bold text-charcoal tracking-tight">Paul M Parsons</span>
+            <span class="block text-[11px] font-semibold uppercase tracking-[0.14em] text-brass">Plumbing &amp; Heating</span>
+          </div>
+        </a>
+
+        <!-- Desktop Section Links -->
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-700">
+          <a href="#services" class="hover:text-brass transition-colors">Services</a>
+          <a href="#craft" class="hover:text-brass transition-colors">Craft &amp; Area</a>
+          <a href="#reviews" class="hover:text-brass transition-colors">Google Reviews</a>
+          <a href="#contact" class="hover:text-brass transition-colors">Contact</a>
+        </nav>
+
+        <!-- Header Actions: Quick Call + Prominent Contact Me Here -->
+        <div class="flex items-center gap-2.5">
+          <a href="tel:01865863228" class="hidden sm:inline-flex items-center gap-2 text-sm font-semibold text-charcoal hover:text-brass px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white transition-colors">
+            <svg class="w-4 h-4 text-brass" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+            </svg>
+            <span>01865 863228</span>
+          </a>
+
+          <a href="#contact" class="hidden md:inline-flex items-center gap-2 bg-brass hover:bg-brass-bright text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-xs transition-colors">
+            <span>Contact Me Here</span>
+            <span aria-hidden="true">&darr;</span>
+          </a>
+
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="lg:hidden p-2.5 rounded-xl text-charcoal hover:bg-stone-200/70 transition-colors cursor-pointer">
+            <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer/Panel -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-stone-200 px-4 pt-3 pb-6 space-y-1.5 shadow-lg">
+      <a href="#services" class="mobile-link block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-charcoal hover:bg-stonewarm hover:text-brass">Services (01–06)</a>
+      <a href="#craft" class="mobile-link block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-charcoal hover:bg-stonewarm hover:text-brass">Why Homeowners Choose Paul</a>
+      <a href="#reviews" class="mobile-link block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-charcoal hover:bg-stonewarm hover:text-brass">Google Reviews</a>
+      <a href="#contact" class="mobile-link block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-charcoal hover:bg-stonewarm hover:text-brass">Contact Me Here</a>
+      <div class="pt-3 grid grid-cols-2 gap-2.5">
+        <a href="tel:01865863228" class="inline-flex items-center justify-center gap-1.5 bg-charcoal text-white text-xs font-semibold py-3 rounded-xl">
+          <span>Call 01865 863228</span>
+        </a>
+        <a href="#contact" class="mobile-link inline-flex items-center justify-center gap-1.5 bg-brass text-white text-xs font-semibold py-3 rounded-xl">
+          <span>Contact Details</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 2. Asymmetric Split Hero + Compact Trust Strip -->
+    <section class="blueprint-bg text-white relative overflow-hidden border-b border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-14 sm:pt-24 sm:pb-20">
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          <!-- Left Editorial Copy -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2 bg-white/5 border border-brass/35 rounded-full px-3.5 py-1.5 text-xs font-medium text-amber-300">
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+              <span>Cumnor, Oxford &middot; OX2 9QA</span>
+            </div>
+
+            <h1 class="font-display text-4xl sm:text-5xl xl:text-[3.55rem] font-bold tracking-tight leading-[1.07] text-white">
+              Dependable Plumbing &amp; Heating in <span class="text-amber-400 italic">Cumnor &amp; Oxford.</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
+              Straightforward, personal workmanship from <strong class="text-white font-semibold">17 The Glebe, Cumnor</strong>—serving homeowners across Cumnor Hill, Botley, and West Oxford with heating care, repairs, and clean refurbishments.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-3.5 pt-1">
+              <a href="tel:01865863228" class="inline-flex items-center justify-center gap-2.5 bg-brass hover:bg-brass-bright text-white font-semibold text-sm sm:text-base px-6 py-3.5 rounded-xl shadow-lg shadow-black/30 transition-all">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                </svg>
+                <span>Call 01865 863228</span>
+              </a>
+
+              <a href="#contact" class="inline-flex items-center justify-center gap-2 bg-slate-800/90 hover:bg-slate-800 border border-slate-600/80 text-white font-semibold text-sm sm:text-base px-6 py-3.5 rounded-xl transition-all">
+                <span>Contact Me Here</span>
+                <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Bespoke Architectural Pipework Blueprint + Local Card -->
+          <div class="lg:col-span-6">
+            <div class="bg-slate-900/95 border border-slate-700/80 rounded-2xl p-5 sm:p-6 shadow-2xl">
+              <!-- Bespoke Architectural SVG Blueprint / Pipework Schematic -->
+              <svg viewBox="0 0 480 230" class="w-full h-auto rounded-xl bg-charcoal border border-slate-800" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architectural heating and plumbing line schematic">
+                <defs>
+                  <pattern id="bpGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                    <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+                  </pattern>
+                </defs>
+                <rect width="480" height="230" fill="url(#bpGrid)"/>
+                <!-- Architectural room elevation outline -->
+                <path d="M44 188 L44 62 L240 24 L436 62 L436 188" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="5 4"/>
+                <line x1="26" y1="188" x2="454" y2="188" stroke="#64748b" stroke-width="2"/>
+
+                <!-- Primary brass heating manifold & flow line -->
+                <path d="M84 188 L84 96 Q84 82 98 82 L210 82 Q224 82 224 96 L224 148" fill="none" stroke="#D97706" stroke-width="4" stroke-linecap="round"/>
+                <!-- Return line -->
+                <path d="M104 188 L104 112 Q104 102 114 102 L194 102 Q204 102 204 112 L204 148" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+
+                <!-- Radiator schematic unit -->
+                <rect x="276" y="96" width="114" height="54" rx="4" fill="#1E293B" stroke="#D97706" stroke-width="1.8"/>
+                <g stroke="#F59E0B" stroke-width="1.4" opacity="0.75">
+                  <line x1="294" y1="104" x2="294" y2="142"/>
+                  <line x1="312" y1="104" x2="312" y2="142"/>
+                  <line x1="330" y1="104" x2="330" y2="142"/>
+                  <line x1="348" y1="104" x2="348" y2="142"/>
+                  <line x1="366" y1="104" x2="366" y2="142"/>
+                </g>
+                <path d="M224 108 L276 108" fill="none" stroke="#D97706" stroke-width="3"/>
+                <path d="M224 138 L276 138" fill="none" stroke="#94A3B8" stroke-width="2.2"/>
+
+                <!-- Isolation valve nodes -->
+                <circle cx="84" cy="152" r="5" fill="#111827" stroke="#F59E0B" stroke-width="2.2"/>
+                <circle cx="224" cy="108" r="4.5" fill="#111827" stroke="#F59E0B" stroke-width="2"/>
+                <circle cx="276" cy="108" r="4.5" fill="#F59E0B"/>
+
+                <!-- Technical callout labels -->
+                <text x="62" y="210" fill="#94A3B8" font-size="10" font-family="Plus Jakarta Sans, sans-serif" font-weight="600" letter-spacing="1.2">FLOW &amp; RETURN CIRCUIT</text>
+                <text x="276" y="170" fill="#F59E0B" font-size="10" font-family="Plus Jakarta Sans, sans-serif" font-weight="600" letter-spacing="1">RADIATOR &amp; VALVE SPEC</text>
+                <text x="366" y="48" fill="#64748B" font-size="10" font-family="Plus Jakarta Sans, sans-serif" font-weight="600">OX2 9QA</text>
+              </svg>
+
+              <!-- Local Dispatch Bar -->
+              <div class="mt-4 pt-4 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                <div>
+                  <span class="text-slate-400">Workshop Base:</span>
+                  <span class="text-white font-semibold ml-1">17 The Glebe, Cumnor, Oxford</span>
+                </div>
+                <div class="flex items-center gap-4">
+                  <a href="tel:07860772344" class="text-amber-400 hover:text-amber-300 font-semibold transition-colors">Mob: 07860 772344</a>
+                  <span class="text-slate-600">&bull;</span>
+                  <span class="text-slate-300">Mon–Fri 7:30–5:00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact Trust Strip -->
+        <div class="mt-12 pt-8 border-t border-slate-800/90 grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm">
+          <div class="flex items-center gap-3.5">
+            <span class="w-9 h-9 rounded-lg bg-brass/15 border border-brass/30 text-amber-400 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </span>
+            <div>
+              <p class="font-semibold text-white">Cumnor &amp; Oxford Based</p>
+              <p class="text-xs text-slate-400">17 The Glebe, Cumnor, OX2 9QA</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3.5">
+            <span class="w-9 h-9 rounded-lg bg-brass/15 border border-brass/30 text-amber-400 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </span>
+            <div>
+              <p class="font-semibold text-white">Mon–Fri, 7:30 AM – 5:00 PM</p>
+              <p class="text-xs text-slate-400">Weekday local service hours</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3.5">
+            <span class="w-9 h-9 rounded-lg bg-brass/15 border border-brass/30 text-amber-400 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </span>
+            <div>
+              <p class="font-semibold text-white">Direct Personal Service</p>
+              <p class="text-xs text-slate-400">Clear communication &amp; tidy finish</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Numbered Editorial Services Section (01 through 06) -->
+    <section id="services" class="py-20 sm:py-28 bg-stonewarm fine-grid-light">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+          <div class="max-w-2xl">
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-brass">Scope of Work</p>
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-bold text-charcoal tracking-tight mt-2 leading-tight">
+              Plumbing &amp; Heating Services
+            </h2>
+          </div>
+          <p class="text-slate-600 text-sm sm:text-base max-w-md leading-relaxed">
+            Practical, well-executed work for domestic properties across Cumnor and surrounding Oxford neighbourhoods.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- 01 -->
+          <article class="editorial-card reveal bg-white border border-stone-200/90 hover:border-brass/60 rounded-2xl p-7 shadow-xs hover:shadow-md flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-display text-2xl font-bold text-brass">01</span>
+                <div class="w-10 h-10 rounded-xl bg-stonewarm border border-stone-200 text-charcoal flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/>
+                  </svg>
+                </div>
+              </div>
+              <h3 class="font-display text-xl font-bold text-charcoal">Boiler &amp; Central Heating</h3>
+              <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                Heating system repairs, radiator replacements, valve balancing, and dependable boiler support to keep rooms evenly warm.
+              </p>
+            </div>
+            <a href="#contact" class="mt-6 pt-4 border-t border-stone-100 inline-flex items-center gap-1.5 text-sm font-semibold text-brass hover:text-brass-bright transition-colors">
+              <span>Get in touch about this</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+
+          <!-- 02 -->
+          <article class="editorial-card reveal bg-white border border-stone-200/90 hover:border-brass/60 rounded-2xl p-7 shadow-xs hover:shadow-md flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-display text-2xl font-bold text-brass">02</span>
+                <div class="w-10 h-10 rounded-xl bg-stonewarm border border-stone-200 text-charcoal flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                  </svg>
+                </div>
+              </div>
+              <h3 class="font-display text-xl font-bold text-charcoal">General Plumbing</h3>
+              <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                Tap replacements, cistern and toilet repairs, stopcocks, pipework adjustments, and everyday domestic fixtures.
+              </p>
+            </div>
+            <a href="#contact" class="mt-6 pt-4 border-t border-stone-100 inline-flex items-center gap-1.5 text-sm font-semibold text-brass hover:text-brass-bright transition-colors">
+              <span>Get in touch about this</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+
+          <!-- 03 -->
+          <article class="editorial-card reveal bg-white border border-stone-200/90 hover:border-brass/60 rounded-2xl p-7 shadow-xs hover:shadow-md flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-display text-2xl font-bold text-brass">03</span>
+                <div class="w-10 h-10 rounded-xl bg-stonewarm border border-stone-200 text-charcoal flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                  </svg>
+                </div>
+              </div>
+              <h3 class="font-display text-xl font-bold text-charcoal">Bathroom Refurbishments</h3>
+              <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                Clean first- and second-fix plumbing for bathroom updates, showers, basins, and refurbished wet areas.
+              </p>
+            </div>
+            <a href="#contact" class="mt-6 pt-4 border-t border-stone-100 inline-flex items-center gap-1.5 text-sm font-semibold text-brass hover:text-brass-bright transition-colors">
+              <span>Get in touch about this</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+
+          <!-- 04 -->
+          <article class="editorial-card reveal bg-white border border-stone-200/90 hover:border-brass/60 rounded-2xl p-7 shadow-xs hover:shadow-md flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-display text-2xl font-bold text-brass">04</span>
+                <div class="w-10 h-10 rounded-xl bg-stonewarm border border-stone-200 text-charcoal flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+                  </svg>
+                </div>
+              </div>
+              <h3 class="font-display text-xl font-bold text-charcoal">Leaks &amp; Drain Unblocking</h3>
+              <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                Prompt leak detection and practical clearing of slow or blocked sinks, showers, traps, and waste runs.
+              </p>
+            </div>
+            <a href="#contact" class="mt-6 pt-4 border-t border-stone-100 inline-flex items-center gap-1.5 text-sm font-semibold text-brass hover:text-brass-bright transition-colors">
+              <span>Get in touch about this</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+
+          <!-- 05 -->
+          <article class="editorial-card reveal bg-white border border-stone-200/90 hover:border-brass/60 rounded-2xl p-7 shadow-xs hover:shadow-md flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-display text-2xl font-bold text-brass">05</span>
+                <div class="w-10 h-10 rounded-xl bg-stonewarm border border-stone-200 text-charcoal flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/>
+                  </svg>
+                </div>
+              </div>
+              <h3 class="font-display text-xl font-bold text-charcoal">Routine Maintenance</h3>
+              <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                Preventative checks, minor upgrades, and small property jobs handled before minor drips turn into bigger problems.
+              </p>
+            </div>
+            <a href="#contact" class="mt-6 pt-4 border-t border-stone-100 inline-flex items-center gap-1.5 text-sm font-semibold text-brass hover:text-brass-bright transition-colors">
+              <span>Get in touch about this</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+
+          <!-- 06 -->
+          <article class="editorial-card reveal bg-white border border-stone-200/90 hover:border-brass/60 rounded-2xl p-7 shadow-xs hover:shadow-md flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-display text-2xl font-bold text-brass">06</span>
+                <div class="w-10 h-10 rounded-xl bg-stonewarm border border-stone-200 text-charcoal flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                  </svg>
+                </div>
+              </div>
+              <h3 class="font-display text-xl font-bold text-charcoal">Emergency Call-Outs</h3>
+              <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                Responsive local help during weekday hours (Mon–Fri, 7:30 AM – 5:00 PM) when sudden leaks or heating faults strike.
+              </p>
+            </div>
+            <a href="#contact" class="mt-6 pt-4 border-t border-stone-100 inline-flex items-center gap-1.5 text-sm font-semibold text-brass hover:text-brass-bright transition-colors">
+              <span>Get in touch about this</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 'Why Homeowners Choose Paul' Split Section -->
+    <section id="craft" class="py-20 sm:py-28 bg-white border-y border-stone-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <!-- Left Cross-Section / Craft SVG Visual -->
+          <div class="lg:col-span-5 reveal">
+            <div class="bg-charcoal rounded-2xl p-5 sm:p-6 border border-slate-800 shadow-xl">
+              <svg viewBox="0 0 400 280" class="w-full h-auto rounded-xl bg-slate-900 border border-slate-800" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cross-section craft illustration showing tidy pipework and wall assembly">
+                <!-- Wall cross-section -->
+                <rect x="30" y="32" width="340" height="216" rx="8" fill="#111827" stroke="#334155" stroke-width="1.5"/>
+                <!-- Plaster / masonry strata -->
+                <rect x="46" y="48" width="24" height="184" fill="#1E293B"/>
+                <line x1="70" y1="48" x2="70" y2="232" stroke="#475569" stroke-width="1.5"/>
+                <!-- Floor line -->
+                <rect x="46" y="196" width="308" height="36" fill="#1E293B"/>
+                <line x1="46" y1="196" x2="354" y2="196" stroke="#D97706" stroke-width="2.5"/>
+
+                <!-- Precision copper clip & pipe -->
+                <rect x="64" y="84" width="16" height="10" rx="2" fill="#D97706"/>
+                <rect x="64" y="156" width="16" height="10" rx="2" fill="#D97706"/>
+                <path d="M84 68 L84 182 Q84 196 98 196 L268 196" fill="none" stroke="#F59E0B" stroke-width="5" stroke-linecap="round"/>
+
+                <!-- Clean elbow joint -->
+                <circle cx="84" cy="196" r="7" fill="#111827" stroke="#F59E0B" stroke-width="2.5"/>
+
+                <!-- Craftsmanship callouts -->
+                <line x1="112" y1="89" x2="178" y2="89" stroke="#64748B" stroke-width="1" stroke-dasharray="3 3"/>
+                <circle cx="112" cy="89" r="3" fill="#F59E0B"/>
+                <text x="186" y="93" fill="#F8FAFC" font-size="11" font-family="Plus Jakarta Sans, sans-serif" font-weight="600">Secure Clipping</text>
+
+                <line x1="145" y1="196" x2="178" y2="142" stroke="#64748B" stroke-width="1" stroke-dasharray="3 3"/>
+                <circle cx="145" cy="196" r="3" fill="#F59E0B"/>
+                <text x="186" y="138" fill="#F8FAFC" font-size="11" font-family="Plus Jakarta Sans, sans-serif" font-weight="600">Tidy Runs &amp; Joints</text>
+
+                <text x="186" y="176" fill="#94A3B8" font-size="10.5" font-family="Plus Jakarta Sans, sans-serif">Cumnor Hill &bull; Botley &bull; West Oxford</text>
+              </svg>
+              <div class="mt-4 flex items-center justify-between text-xs text-slate-400">
+                <span>Careful, unhurried workmanship</span>
+                <span class="text-amber-400 font-semibold">Oxford OX2</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Editorial Copy & Highlights -->
+          <div class="lg:col-span-7 space-y-6 reveal">
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-brass">Why Homeowners Choose Paul</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-charcoal tracking-tight leading-tight">
+              Straightforward Work, Tidy Finish, Local Knowledge
+            </h2>
+            <p class="text-slate-600 text-base leading-relaxed">
+              When you invite someone into your home, you want clear answers, careful work around your rooms, and someone who knows the local area. Based on The Glebe in Cumnor, Paul works directly with homeowners across <strong class="text-charcoal font-semibold">Cumnor Hill, Botley, and West Oxford</strong>.
+            </p>
+
+            <div class="space-y-4 pt-2">
+              <div class="flex items-start gap-4 p-4 rounded-xl bg-stonewarm border border-stone-200/80">
+                <span class="w-7 h-7 rounded-lg bg-charcoal text-amber-400 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <div>
+                  <h3 class="font-display font-bold text-charcoal text-base">Straightforward, Honest Work</h3>
+                  <p class="text-sm text-slate-600 mt-0.5 leading-relaxed">Practical recommendations focused on fixing the real issue properly—without unnecessary fuss or inflated talk.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4 p-4 rounded-xl bg-stonewarm border border-stone-200/80">
+                <span class="w-7 h-7 rounded-lg bg-charcoal text-amber-400 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <div>
+                  <h3 class="font-display font-bold text-charcoal text-base">A Clean, Tidy Finish</h3>
+                  <p class="text-sm text-slate-600 mt-0.5 leading-relaxed">Respect for your home throughout the job, leaving pipework neat and workspaces clean and orderly.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4 p-4 rounded-xl bg-stonewarm border border-stone-200/80">
+                <span class="w-7 h-7 rounded-lg bg-charcoal text-amber-400 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                <div>
+                  <h3 class="font-display font-bold text-charcoal text-base">Local Knowledge Around OX2</h3>
+                  <p class="text-sm text-slate-600 mt-0.5 leading-relaxed">Familiar with properties and roads around Cumnor Hill, Botley, and West Oxford for dependable local arrival.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Reviews Section on Warm Stone Surface -->
+    <section id="reviews" class="py-20 sm:py-28 bg-stonewarm fine-grid-light">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-brass">Google Maps &amp; Service Highlights</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-charcoal tracking-tight mt-2">
+              Verified Google Maps Listing
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl">
+              Listing highlights for <strong class="text-charcoal font-semibold">PAUL M PARSONS</strong> in Cumnor, Oxford—linked directly to Google Maps so you can view real customer feedback firsthand.
+            </p>
+          </div>
+
+          <a href="https://www.google.com/maps/search/?api=1&query=PAUL+M+PARSONS+17+The+Glebe+Cumnor+Oxford+OX2+9QA" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-charcoal hover:bg-slate-800 text-white text-sm font-semibold px-5 py-3 rounded-xl transition-colors shrink-0">
+            <span>Read Reviews on Google Maps</span>
+            <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Three Honest Service Highlights (No Fabricated Quotes or Names) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+          <div class="bg-white border border-stone-200/90 rounded-2xl p-7 shadow-xs">
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-brass bg-amber-50 border border-amber-200/70 px-2.5 py-1 rounded-md">
+              Google Maps Highlight
+            </span>
+            <h3 class="font-display text-lg font-bold text-charcoal mt-4">Local Reliability</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Based right in Cumnor (OX2 9QA) with clear Monday–Friday hours (7:30 AM – 5:00 PM) for dependable local appointments.
+            </p>
+          </div>
+
+          <div class="bg-white border border-stone-200/90 rounded-2xl p-7 shadow-xs">
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-brass bg-amber-50 border border-amber-200/70 px-2.5 py-1 rounded-md">
+              Service Standard
+            </span>
+            <h3 class="font-display text-lg font-bold text-charcoal mt-4">Clean Workmanship</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Focused on neat installations, sound joints, and tidy completion across heating, plumbing, and refurbishment jobs.
+            </p>
+          </div>
+
+          <div class="bg-white border border-stone-200/90 rounded-2xl p-7 shadow-xs">
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-brass bg-amber-50 border border-amber-200/70 px-2.5 py-1 rounded-md">
+              Direct Contact
+            </span>
+            <h3 class="font-display text-lg font-bold text-charcoal mt-4">Direct Communication</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Speak directly by phone or mobile to discuss what needs doing without automated menus or layers of middlemen.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Prominent 'Contact Me Here' Section -->
+    <section id="contact" class="py-20 sm:py-28 bg-charcoal text-white blueprint-bg border-t border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">Direct Reach</p>
+          <h2 class="font-display text-4xl sm:text-5xl font-bold text-white tracking-tight mt-2">
+            Contact Me Here
+          </h2>
+          <p class="text-slate-300 text-base mt-3 leading-relaxed">
+            Call, text, or email directly using any of the options below.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
+          <!-- Phone: Landline -->
+          <div class="bg-slate-900/95 border border-slate-700/80 rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Landline</span>
+              <p class="font-display text-3xl sm:text-4xl font-bold text-white mt-2 tracking-tight">01865 863228</p>
+              <p class="text-xs text-slate-400 mt-2">Direct call to Paul M Parsons Plumbing &amp; Heating</p>
+            </div>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a href="tel:01865863228" class="inline-flex items-center gap-2 bg-brass hover:bg-brass-bright text-white text-sm font-semibold px-5 py-3 rounded-xl transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                <span>Call 01865 863228</span>
+              </a>
+              <button type="button" data-copy="01865 863228" data-label="Landline" class="copy-trigger inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-sm font-semibold px-4 py-3 rounded-xl transition-colors cursor-pointer">
+                <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                <span>Copy</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Phone: Mobile + SMS -->
+          <div class="bg-slate-900/95 border border-slate-700/80 rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Mobile &amp; Text</span>
+              <p class="font-display text-3xl sm:text-4xl font-bold text-white mt-2 tracking-tight">07860 772344</p>
+              <p class="text-xs text-slate-400 mt-2">Call or send an SMS text message directly</p>
+            </div>
+            <div class="mt-6 flex flex-wrap gap-2.5">
+              <a href="tel:07860772344" class="inline-flex items-center gap-2 bg-brass hover:bg-brass-bright text-white text-sm font-semibold px-4 py-3 rounded-xl transition-colors">
+                <span>Call</span>
+              </a>
+              <a href="sms:07860772344" class="inline-flex items-center gap-2 bg-white hover:bg-stone-100 text-charcoal text-sm font-semibold px-4 py-3 rounded-xl transition-colors">
+                <span>Send SMS</span>
+              </a>
+              <button type="button" data-copy="07860 772344" data-label="Mobile" class="copy-trigger inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-sm font-semibold px-4 py-3 rounded-xl transition-colors cursor-pointer">
+                <span>Copy</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Email Card -->
+          <div class="bg-slate-900/95 border border-slate-700/80 rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Email</span>
+              <p class="font-display text-xl sm:text-2xl font-bold text-white mt-2 break-all">enquiries@paulmparsons.co.uk</p>
+              <p class="text-xs text-slate-400 mt-2">
+                Note: This placeholder email can easily be swapped to Paul&rsquo;s preferred inbox before launch.
+              </p>
+            </div>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a href="mailto:enquiries@paulmparsons.co.uk" class="inline-flex items-center gap-2 bg-brass hover:bg-brass-bright text-white text-sm font-semibold px-5 py-3 rounded-xl transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                <span>Email Now</span>
+              </a>
+              <button type="button" data-copy="enquiries@paulmparsons.co.uk" data-label="Email" class="copy-trigger inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-sm font-semibold px-4 py-3 rounded-xl transition-colors cursor-pointer">
+                <span>Copy</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Address & Hours Card -->
+          <div class="bg-slate-900/95 border border-slate-700/80 rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Address &amp; Hours</span>
+              <p class="font-display text-xl sm:text-2xl font-bold text-white mt-2 leading-snug">
+                17 The Glebe, Cumnor<br/>Oxford OX2 9QA
+              </p>
+              <p class="text-xs text-slate-300 mt-2.5 font-medium">
+                Mon–Fri: 7:30 AM – 5:00 PM &middot; Sat–Sun: Closed
+              </p>
+            </div>
+            <div class="mt-6 flex flex-wrap gap-2.5">
+              <button type="button" data-copy="17 The Glebe, Cumnor, Oxford OX2 9QA" data-label="Address" class="copy-trigger inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-sm font-semibold px-4 py-3 rounded-xl transition-colors cursor-pointer">
+                <span>Copy Address</span>
+              </button>
+              <a href="https://www.google.com/maps/search/?api=1&query=PAUL+M+PARSONS+17+The+Glebe+Cumnor+Oxford+OX2+9QA" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white hover:bg-stone-100 text-charcoal text-sm font-semibold px-4 py-3 rounded-xl transition-colors">
+                <span>Google Maps</span>
+                <svg class="w-4 h-4 text-brass" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Minimal, Grounded Footer -->
+  <footer class="bg-charcoal text-slate-400 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
+      <div class="text-center md:text-left">
+        <p class="font-display font-bold text-white">Paul M Parsons Plumbing &amp; Heating</p>
+        <p class="text-xs text-slate-400 mt-0.5">17 The Glebe, Cumnor, Oxford OX2 9QA &middot; &copy; <span id="year">2026</span></p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-6">
+        <a href="#services" class="hover:text-amber-400 transition-colors">Services</a>
+        <a href="#craft" class="hover:text-amber-400 transition-colors">Craft &amp; Area</a>
+        <a href="#reviews" class="hover:text-amber-400 transition-colors">Google Reviews</a>
+        <a href="#contact" class="text-amber-400 hover:text-amber-300 font-semibold transition-colors">Contact Me Here</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Feedback -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 bg-white text-charcoal border border-brass/50 px-4 py-3 rounded-xl shadow-2xl text-sm font-semibold flex items-center gap-2.5 opacity-0 translate-y-3 pointer-events-none transition-all duration-300">
+    <span class="w-2 h-2 rounded-full bg-brass"></span>
+    <span id="toast-text">Copied</span>
+  </div>
+
+  <script>
+    // Enable progressive reveal animations when JS is active
+    document.documentElement.classList.add('js-ready');
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const willOpen = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden', willOpen);
+      iconClose.classList.toggle('hidden', !willOpen);
+      mobileMenuBtn.setAttribute('aria-expanded', String(willOpen));
+    });
+
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    // Toast notification helper
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+      }, 2400);
+    }
+
+    // One-click copy helper with iframe-safe fallback
+    document.querySelectorAll('.copy-trigger').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const value = btn.dataset.copy || '';
+        const label = btn.dataset.label || 'Details';
+        const textarea = document.createElement('textarea');
+        textarea.value = value;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showToast(`${label} copied: ${value}`);
+        } catch (err) {
+          showToast(`${label}: ${value}`);
+        }
+        document.body.removeChild(textarea);
+      });
+    });
+
+    // Tasteful IntersectionObserver reveal with safety fallback
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+      );
+      revealEls.forEach((el) => observer.observe(el));
+
+      // Safety fallback in case an element sits below observer threshold
+      setTimeout(() => {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }, 1400);
+    } else {
+      revealEls.forEach((el) => el.classList.add('is-visible'));
+    }
+
+    // Current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
